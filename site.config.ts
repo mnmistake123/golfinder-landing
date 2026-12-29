@@ -15,7 +15,7 @@ export const site = {
   // para quien no la tiene, y dejan de usarse cuando hay enlace de tienda.
   // Cualquiera que abra un partido compartido podrá verlas.
   testing: {
-    ios: '', // https://testflight.apple.com/join/…
+    ios: 'https://testflight.apple.com/join/Mm1PxA52',
     android: 'https://play.google.com/apps/internaltest/4700523881807875323',
   },
 
