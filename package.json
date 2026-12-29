@@ -1,5 +1,5 @@
 {
-  "name": "gol-finder",
+  "name": "yaf-landing",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,13 +11,7 @@
   },
   "devDependencies": {
     "nuxt": "3.17.5",
-    "nuxt-icon": "^0.6.10",
-    "tailwindcss": "^4.0.16",
     "vue": "^3.4.3",
     "vue-router": "^4.2.5"
-  },
-  "dependencies": {
-    "@nuxt/image": "^1.10.0",
-    "@tailwindcss/vite": "^4.0.16"
   }
 }

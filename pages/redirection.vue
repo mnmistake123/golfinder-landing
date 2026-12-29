@@ -1,93 +1,106 @@
-<script>
-export default {
-  data() {
-    return {
-      deepLink: "", // The deep link will be dynamically set
-      fallbackUrl: "https://fascinating-bubblegum-fcc5e4.netlify.app", // Web fallback URL
-      appDownloadUrl: "https://example.com/download", // Replace with your app's download page URL
-      showInstructions: false, // Show instructions after redirect attempt
-    };
-  },
-  mounted() {
-    // Get the query parameter from the URL
-    const urlParams = new URLSearchParams(window.location.search);
-    const id = urlParams.get("id"); // Extract the 'id' query parameter
+<script setup lang="ts">
+// La página detrás de cada partido compartido desde la app:
+// /redirection?id=<partido>. Las versiones instaladas usan esta dirección.
+import { site } from '~/site.config';
 
-    if (id) {
-      // Construct the deep link dynamically
-      this.deepLink = `golfinder.deep.com://details/${id}`;
+// Sin og:url a propósito: perdería el id del partido al compartir.
+const title = `¡${site.name}, juguemos! Te invitaron a un partido`;
+const description = `Abre el enlace en tu teléfono para ver el partido en ${site.name}.`;
+useHead({ title });
+useSeoMeta({ description, ogTitle: title, ogDescription: description, robots: 'noindex' });
 
-      // Redirect to the deep link
-      window.location.href = this.deepLink;
+type Device = 'ios' | 'android' | 'computer';
+const state = ref<'loading' | 'opening' | 'ready' | 'invalid'>('loading');
+const device = ref<Device>('computer');
+const link = ref('');
+const copied = ref('');
 
-      // Add a fallback timeout to redirect to the app download page
-      setTimeout(() => {
-        if (!document.hidden) {
-          // If the app doesn't open, redirect to the app download page
-          window.location.href = this.appDownloadUrl; // Redirect to the app download page
-        }
-      }, 1500); // Redirect to download page after 1.5 seconds if the app doesn't open
-    } else {
-      console.error("No 'id' query parameter found in the URL.");
-      // Redirect to the fallback URL if no ID is found
-      window.location.href = this.fallbackUrl;
-    }
-  },
-};
+const storeName = computed(() => (device.value === 'ios' ? 'App Store' : 'Google Play'));
+const store = computed(() => (device.value === 'computer' ? '' : site.stores[device.value]));
+const testing = computed(() => (device.value === 'computer' ? '' : site.testing[device.value]));
+
+function findDevice(): Device {
+  const { userAgent, maxTouchPoints } = navigator;
+  if (/android/i.test(userAgent)) return 'android';
+  // Un iPad se presenta como una Mac, pero tiene pantalla táctil.
+  if (/iphone|ipad|ipod/i.test(userAgent) || (/macintosh/i.test(userAgent) && maxTouchPoints > 1)) return 'ios';
+  return 'computer';
+}
+
+onMounted(() => {
+  const id = new URLSearchParams(location.search).get('id') ?? '';
+  // Solo letras, números, guion y guion bajo: nada más entra en el enlace.
+  if (!/^[\w-]{1,64}$/.test(id) || id === 'undefined' || id === 'null') {
+    state.value = 'invalid';
+    return;
+  }
+  link.value = site.matchLink + id;
+  device.value = findDevice();
+  if (device.value === 'computer') {
+    state.value = 'ready';
+    return;
+  }
+  state.value = 'opening';
+  location.href = link.value;
+  setTimeout(() => (state.value = 'ready'), 1500);
+});
+
+async function copy() {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    copied.value = 'Enlace copiado.';
+  } catch {
+    copied.value = 'No pudimos copiarlo. Copia la dirección de esta página.';
+  }
+}
 </script>
 
 <template>
-  <div class="redirect-container">
-    <div v-if="!showInstructions">
-      <p class="redirect-message">
-        Si no eres redirigido automáticamente,
-        <a :href="deepLink" class="redirect-link">haz clic aquí</a>.
-        <br />
-        ¿No tienes la app?
-        <a :href="appDownloadUrl" class="download-link">Descárgala aquí</a>.
-      </p>
-    </div>
-    <div v-else>
-      <p class="instructions-message">
-        Instala la app y luego abre el siguiente enlace para continuar:
-        <br />
-        <a :href="deepLink" class="deep-link">Abrir enlace</a>.
-      </p>
-    </div>
-  </div>
+  <Aviso>
+    <template v-if="state === 'invalid'">
+      <h1>A este enlace le falta el partido.</h1>
+      <p>Puede que se haya cortado al copiarlo. Pide que te lo envíen otra vez desde la app.</p>
+      <a class="button" href="/">Conocer {{ site.name }}</a>
+    </template>
+
+    <template v-else-if="state === 'ready' && device === 'computer'">
+      <h1>Te invitaron a un partido.</h1>
+      <p>Los partidos se abren en la app. Abre este mismo enlace en tu teléfono.</p>
+      <button class="button" type="button" @click="copy">Copiar enlace</button>
+      <p v-if="copied" role="status">{{ copied }}</p>
+      <a class="link" href="/">Conocer {{ site.name }}</a>
+    </template>
+
+    <template v-else>
+      <h1>{{ state === 'ready' ? 'Te invitaron a un partido.' : 'Abriendo el partido…' }}</h1>
+      <a v-if="link" class="button" :href="link">Abrir en {{ site.name }}</a>
+      <div v-if="state === 'ready'" class="get">
+        <h2>¿No se abrió?</h2>
+        <template v-if="store">
+          <p>Instala {{ site.name }} y vuelve a tocar el enlace del partido.</p>
+          <a class="button quiet" :href="store">Ir a {{ storeName }}</a>
+        </template>
+        <template v-else-if="testing">
+          <p>Quizá te falta la app. {{ site.name }} está en pruebas: instálala y vuelve a tocar el enlace del partido.</p>
+          <a class="button quiet" :href="testing">
+            {{ device === 'ios' ? 'Instalar con TestFlight' : 'Instalar con Google Play' }}
+          </a>
+          <p v-if="device === 'android'">En Google Play solo funciona si tu correo está en la lista de prueba.</p>
+        </template>
+        <template v-else>
+          <p>
+            Quizá te falta la app. {{ site.name }} está en pruebas y todavía no aparece en {{ storeName }}.
+          </p>
+          <p>¿Te invitaron a probarla? Instálala con tu invitación y vuelve a tocar el enlace del partido.</p>
+          <a class="link" href="/">Conocer {{ site.name }}</a>
+        </template>
+      </div>
+      <noscript><p>Activa JavaScript en tu navegador para abrir el partido.</p></noscript>
+    </template>
+  </Aviso>
 </template>
 
 <style scoped>
-.redirect-container {
-  display: flex;
-  flex-direction: column; /* Ensure content stacks vertically */
-  justify-content: center;
-  align-items: center;
-  min-height: 70vh; /* Make the container fill the entire viewport height */
-  text-align: center;
-  background-color: #f9fafb; /* Light background for better contrast */
-  padding: 1rem;
-  box-sizing: border-box; /* Include padding in height calculations */
-}
-
-.redirect-message,
-.instructions-message {
-  font-size: 1.5rem; /* Make the text larger */
-  font-weight: bold; /* Add emphasis */
-  color: #333; /* Darker text for readability */
-}
-
-.redirect-link,
-.download-link,
-.deep-link {
-  color: #14b8a6; /* Teal color for the link */
-  text-decoration: underline;
-  transition: color 0.3s ease;
-}
-
-.redirect-link:hover,
-.download-link:hover,
-.deep-link:hover {
-  color: #0d9488; /* Darker teal on hover */
-}
+.get { display: grid; justify-items: start; gap: 12px; width: 100%; padding: 20px; border-radius: 6px; background: var(--papel); }
+h2 { font-size: 21px; }
 </style>
