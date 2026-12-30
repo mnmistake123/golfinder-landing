@@ -16,6 +16,7 @@ useHead({ title: `Política de privacidad de ${site.name}` });
       <li><strong>Tu cuenta:</strong> nombre, correo e identificador de usuario, que recibimos cuando ingresas con Google o Apple.</li>
       <li><strong>Tu perfil:</strong> número de WhatsApp, fecha de nacimiento y, si quieres, tu Instagram.</li>
       <li><strong>Tus reservas:</strong> partidos, pagos, cancelaciones y saldo en la app.</li>
+      <li><strong>Si activas los avisos:</strong> tu ciudad, tu deporte, qué avisos quieres y un código de tu teléfono para enviártelos. Solo tú puedes verlos en la app.</li>
       <li><strong>Si eres organizador:</strong> tu teléfono, los partidos que creas y las fotos que subes.</li>
     </ul>
     <p>No guardamos los datos de tu tarjeta: los recibe y procesa Stripe.</p>
@@ -26,6 +27,7 @@ useHead({ title: `Política de privacidad de ${site.name}` });
       <li>Crear tu cuenta y comprobar que eres mayor de 18 años.</li>
       <li>Reservar tu cupo, cobrar y darte saldo si corresponde.</li>
       <li>Enviarte correos sobre tus reservas.</li>
+      <li>Si los activas, enviarte avisos de partidos en tu ciudad y de cambios en los tuyos. Puedes apagarlos en Ajustes.</li>
       <li>Ayudarte cuando nos escribes.</li>
     </ul>
     <p>No vendemos tus datos ni los usamos para mostrarte publicidad.</p>
@@ -39,8 +41,8 @@ useHead({ title: `Política de privacidad de ${site.name}` });
     <h2>Con quién los compartimos</h2>
     <p>Solo con los servicios que hacen funcionar la app:</p>
     <ul>
-      <li><strong>Google (Firebase, Google Cloud y Google Maps):</strong> ingreso, base de datos, servidores y mapas.</li>
-      <li><strong>Apple:</strong> ingreso con Apple y mapas en iPhone.</li>
+      <li><strong>Google (Firebase, Google Cloud y Google Maps):</strong> ingreso, base de datos, servidores, avisos y mapas.</li>
+      <li><strong>Apple:</strong> ingreso con Apple, avisos y mapas en iPhone.</li>
       <li><strong>Stripe:</strong> pagos. Recibe tu nombre y correo.</li>
       <li><strong>Resend:</strong> envío de correos.</li>
     </ul>
