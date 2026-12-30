@@ -1,10 +1,10 @@
 // Datos de /privacidad y /eliminar-cuenta. Si falta uno, el sitio no se genera.
 export const legal = {
   published: true, // false las quita del sitio
-  updated: '29 de diciembre de 2026',
+  updated: '30 de diciembre de 2026',
   owner: 'Raul Hinojosa',
   city: 'Quito',
-  email: 'rhrh1723@gmail.com', // por ahora
+  email: 'privacidad@yaf.com.ec',
   deletionDays: '2',
   recordsKept: '5 años',
 };

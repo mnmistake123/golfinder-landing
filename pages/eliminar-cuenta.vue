@@ -23,6 +23,7 @@ useHead({ title: `Eliminar tu cuenta de ${site.name}` });
     <ul>
       <li>Tu ingreso a la app.</li>
       <li>Tu nombre, correo, teléfono, Instagram y fecha de nacimiento de nuestra base de datos.</li>
+      <li>Tus avisos y el código de tu teléfono para recibirlos.</li>
     </ul>
 
     <h2>Qué se conserva</h2>
