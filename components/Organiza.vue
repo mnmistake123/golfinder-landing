@@ -20,7 +20,7 @@ const jobs = [
       <div class="pitch">
         <component :is="page ? 'h1' : 'h2'">Arma el partido. <span>Te pagamos.</span></component>
         <p class="lead">
-          Buscamos organizadores en {{ site.city }}. Arma un partido, invita a tus amigos y {{ site.name }} te paga por cada partido que organices.
+          Buscamos organizadores en {{ site.city }}. Arma partidos, invita a tus amigos y {{ site.name }} te paga por cada uno que se juegue.
         </p>
         <p v-if="pay" class="title pay">{{ pay }} <span>por partido</span></p>
         <div v-if="email">

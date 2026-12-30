@@ -3,7 +3,7 @@
 import { site } from '~/site.config';
 
 const title = `Arma el partido. ${site.name} te paga.`;
-const description = `Buscamos organizadores en ${site.city}. Arma un partido, invita a tus amigos y ${site.name} te paga por cada partido que organices.`;
+const description = `Buscamos organizadores en ${site.city}. Arma partidos, invita a tus amigos y ${site.name} te paga por cada uno que se juegue.`;
 useHead({ title, link: [{ rel: 'canonical', href: `${site.url}/organiza` }] });
 useSeoMeta({ description, ogTitle: title, ogDescription: description, ogUrl: `${site.url}/organiza` });
 </script>
