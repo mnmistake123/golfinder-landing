@@ -19,9 +19,16 @@ export const site = {
     android: 'https://play.google.com/apps/internaltest/4700523881807875323',
   },
 
+  // Salen al pie de todas las páginas.
+  contact: [
+    { label: 'Ayuda:', email: 'ayuda@yaf.com.ec' },
+    { label: '¿Tienes una cancha?', email: 'canchas@yaf.com.ec' },
+    { label: 'Contacto:', email: 'info@yaf.com.ec' },
+  ],
+
   // Para quien quiere organizar partidos. Sin `email` no hay botón.
   organizers: {
-    email: 'rhrh1723@gmail.com', // por ahora
+    email: 'organizadores@yaf.com.ec',
     pay: '', // lo que se paga por partido, por ejemplo '$5'
   },
 

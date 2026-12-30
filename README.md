@@ -12,7 +12,7 @@ npm run generate   # deja el sitio en dist/
 
 | Qué | Dónde |
 |---|---|
-| Nombre, ciudad, enlaces de prueba y de las tiendas, contacto y pago de organizadores | `site.config.ts` |
+| Nombre, ciudad, enlaces de prueba y de las tiendas, correos de contacto, correo y pago de organizadores | `site.config.ts` |
 | Datos de las páginas legales | `legal.config.ts` |
 | Portada | `pages/index.vue` |
 | Sección para organizadores, y su página `/organiza` para enviarla | `components/Organiza.vue` |
