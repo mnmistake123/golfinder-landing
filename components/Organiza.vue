@@ -3,14 +3,14 @@
 import { site } from '~/site.config';
 
 defineProps<{ name?: string; page?: boolean }>();
-const { email, pay } = site.organizers;
+const { email } = site.organizers;
 const subject = `Quiero organizar partidos en ${site.name}`;
 const body = 'Hola, quiero organizar partidos.\n\nMi nombre:\nMi sector en la ciudad:\nDeportes que organizaría:\nMi WhatsApp:\n';
 const link = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 const jobs = [
   { big: 'Arma', text: 'Elige la cancha, el deporte, el día y la hora. Publica el partido en la app.' },
   { big: 'Invita', text: 'Envía el enlace a tus amigos. ¿Faltan jugadores? Otros pueden sumarse desde la app.' },
-  { big: 'Recibe', text: 'Cada jugador paga su cupo en la app. No tienes que cobrarle a nadie.' },
+  { big: 'Juega', text: 'Cada jugador paga su cupo en la app. Tú no le cobras a nadie ni pagas el tuyo.' },
 ];
 </script>
 
@@ -18,11 +18,10 @@ const jobs = [
   <section class="organize">
     <div class="wrap">
       <div class="pitch">
-        <component :is="page ? 'h1' : 'h2'">Arma el partido. <span>Te pagamos.</span></component>
+        <component :is="page ? 'h1' : 'h2'">Arma el partido. <span>Juega gratis.</span></component>
         <p class="lead">
-          Buscamos organizadores en {{ site.city }}. Arma partidos, invita a tus amigos y {{ site.name }} te paga por cada uno que se juegue.
+          Buscamos organizadores en {{ site.city }}. Arma partidos, invita a tus amigos y juega sin pagar tu cupo.
         </p>
-        <p v-if="pay" class="title pay">{{ pay }} <span>por partido</span></p>
         <div v-if="email">
           <a class="button" :href="link">Quiero organizar</a>
           <p class="write">O escríbenos a <strong>{{ email }}</strong></p>
@@ -34,7 +33,7 @@ const jobs = [
         <Cromo name="Mateo" photo="mateo" :tilt="10" />
         <div class="star">
           <div class="sheet">
-            <div class="picture"><Chaleco label="$" /></div>
+            <div class="picture"><Chaleco label="$0" /></div>
             <p class="title">{{ name || 'Tú' }}</p>
             <p class="role">Organiza</p>
           </div>
@@ -59,8 +58,6 @@ h1, h2 { font-size: clamp(34px, 11.4vw, 96px); line-height: 0.95; letter-spacing
 :is(h1, h2) span { display: block; white-space: nowrap; }
 .lead { max-width: 28em; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.4; }
 .write { margin-top: 12px; font-size: 16px; overflow-wrap: anywhere; }
-.pay { font-size: clamp(40px, 6vw, 72px); }
-.pay span { font-size: 0.45em; }
 
 .rare { position: relative; width: min(100%, 420px); aspect-ratio: 420 / 330; margin-inline: auto; }
 .rare > * { position: absolute; }

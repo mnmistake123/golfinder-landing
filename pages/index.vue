@@ -80,7 +80,7 @@ const rules = [
       <Logo class="logo" />
       <nav>
         <a class="link how" href="#como-funciona">Cómo funciona</a>
-        <a class="link" href="#organiza">Gana organizando</a>
+        <a class="link" href="#organiza">Quiero organizar</a>
       </nav>
     </header>
 

@@ -29,7 +29,6 @@ export const site = {
   // Para quien quiere organizar partidos. Sin `email` no hay botón.
   organizers: {
     email: 'organizadores@yaf.com.ec',
-    pay: '', // lo que se paga por partido, por ejemplo '$5'
   },
 
   // El esquema que abren las versiones ya instaladas. No lo cambies.
