@@ -4,7 +4,7 @@ export const legal = {
   updated: '30 de diciembre de 2026',
   owner: 'Raul Hinojosa',
   city: 'Quito',
-  email: 'rhrh1723@gmail.com', // por ahora
+  email: 'privacidad@yaf.com.ec',
   deletionDays: '2',
   recordsKept: '5 años',
 };
