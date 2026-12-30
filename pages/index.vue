@@ -68,9 +68,9 @@ const players = [
 
 const rules = [
   { big: '18 o más.', text: `${site.name} es solo para mayores de edad.` },
-  { big: 'Hasta 24 horas antes.', text: 'Ese es el límite para salirte de un partido que ya pagaste.' },
+  { big: 'Hasta 24 horas antes.', text: 'Si te sales después, recuperas tu saldo solo si el partido se llena o se cancela. También puedes pasar tu cupo a alguien.' },
   { big: 'Saldo, no dinero.', text: 'Si te sales a tiempo, tu pago queda como saldo en la app para otro partido. No hacemos devoluciones en dinero.' },
-  { big: 'Si no se llena, no se juega.', text: 'Si 8 horas antes no se ha pagado al menos el 80 % de los cupos, el partido se cancela y tu pago queda como saldo.' },
+  { big: 'Si no se llena, no se juega.', text: 'Si unas horas antes no se ha pagado al menos el 80 % de los cupos, el partido se cancela y tu pago queda como saldo. Cada partido te dice cuántas horas.' },
 ];
 </script>
 

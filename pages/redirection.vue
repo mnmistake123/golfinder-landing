@@ -13,6 +13,9 @@ type Device = 'ios' | 'android' | 'computer';
 const state = ref<'loading' | 'opening' | 'ready' | 'invalid'>('loading');
 const device = ref<Device>('computer');
 const link = ref('');
+// Alguien pasa su cupo, ya pagado: /redirection?id=<partido>&cupo=<código>.
+const passed = ref(false);
+const heading = computed(() => (passed.value ? 'Te pasaron un cupo.' : 'Te invitaron a un partido.'));
 const copied = ref('');
 
 const storeName = computed(() => (device.value === 'ios' ? 'App Store' : 'Google Play'));
@@ -28,13 +31,16 @@ function findDevice(): Device {
 }
 
 onMounted(() => {
-  const id = new URLSearchParams(location.search).get('id') ?? '';
+  const query = new URLSearchParams(location.search);
+  const id = query.get('id') ?? '';
+  const spot = query.get('cupo') ?? '';
   // Solo letras, números, guion y guion bajo: nada más entra en el enlace.
   if (!/^[\w-]{1,64}$/.test(id) || id === 'undefined' || id === 'null') {
     state.value = 'invalid';
     return;
   }
-  link.value = site.matchLink + id;
+  passed.value = /^[\w-]{1,64}$/.test(spot);
+  link.value = site.matchLink + id + (passed.value ? `?cupo=${spot}` : '');
   device.value = findDevice();
   if (device.value === 'computer') {
     state.value = 'ready';
@@ -64,7 +70,8 @@ async function copy() {
     </template>
 
     <template v-else-if="state === 'ready' && device === 'computer'">
-      <h1>Te invitaron a un partido.</h1>
+      <h1>{{ heading }}</h1>
+      <p v-if="passed">Ya está pagado: solo tienes que tomarlo en la app.</p>
       <p>Los partidos se abren en la app. Abre este mismo enlace en tu teléfono.</p>
       <button class="button" type="button" @click="copy">Copiar enlace</button>
       <p v-if="copied" role="status">{{ copied }}</p>
@@ -72,7 +79,8 @@ async function copy() {
     </template>
 
     <template v-else>
-      <h1>{{ state === 'ready' ? 'Te invitaron a un partido.' : 'Abriendo el partido…' }}</h1>
+      <h1>{{ state === 'ready' ? heading : 'Abriendo el partido…' }}</h1>
+      <p v-if="passed">Ya está pagado: solo tienes que tomarlo en la app.</p>
       <a v-if="link" class="button" :href="link">Abrir en {{ site.name }}</a>
       <div v-if="state === 'ready'" class="get">
         <h2>¿No se abrió?</h2>
