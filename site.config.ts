@@ -1,7 +1,7 @@
 // Todo lo que cambia con el nombre, las tiendas o los textos legales vive aquí.
 export const site = {
   name: 'Yaf', // Si cambia, cambia también public/marca/ y public/compartir.jpg
-  url: 'https://fascinating-bubblegum-fcc5e4.netlify.app',
+  url: 'https://yaf.com.ec',
   city: 'Quito',
 
   // Vacío = "muy pronto". Pega aquí el enlace público de cada tienda y los
