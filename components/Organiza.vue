@@ -9,7 +9,7 @@ const body = 'Hola, quiero organizar partidos.\n\nMi nombre:\nMi sector en la ci
 const link = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 const jobs = [
   { big: 'Arma', text: 'Elige la cancha, el deporte, el día y la hora. Publica el partido en la app.' },
-  { big: 'Comparte', text: 'Envía el enlace a tu gente. En la app también lo ven otros jugadores.' },
+  { big: 'Invita', text: 'Envía el enlace a tus amigos. ¿Faltan jugadores? Otros pueden sumarse desde la app.' },
   { big: 'Recibe', text: 'Cada jugador paga su cupo en la app. No tienes que cobrarle a nadie.' },
 ];
 </script>
@@ -20,7 +20,7 @@ const jobs = [
       <div class="pitch">
         <component :is="page ? 'h1' : 'h2'">Arma el partido. <span>Te pagamos.</span></component>
         <p class="lead">
-          Buscamos organizadores en {{ site.city }}. {{ site.name }} te paga por cada partido que organices.
+          Buscamos organizadores en {{ site.city }}. Arma un partido, invita a tus amigos y {{ site.name }} te paga por cada partido que organices.
         </p>
         <p v-if="pay" class="title pay">{{ pay }} <span>por partido</span></p>
         <div v-if="email">
